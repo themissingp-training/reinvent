@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reinvent Yourself | The Missing P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&family=Caveat:wght@700&display=swap">
+<style>
+/* Warm & human, but systematic: one clear section after another, each with the same header pattern.
+   Sand + deep teal + saffron. Young Serif headings, Nunito Sans body. */
+:root{
+  --ink:#2A2420; --soft:#6B6058; --sand:#F5EFE7; --paper:#FFFDF9; --line:#E8DED2;
+  --sun:#E39B2D; --sun-d:#B9761A; --teal:#1D5C63; --teal-d:#164A50; --teal-l:#DCEBEA;
+  --fd:"Young Serif",Georgia,serif; --fb:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --fh:"Caveat","Segoe Print",cursive;
+  color-scheme:light;
+}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--fb);-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+p,ul,ol,figure,blockquote{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+section{padding-block:76px;scroll-margin-top:110px}
+h1,h2,h3{font-family:var(--fd);font-weight:400;margin:0;line-height:1.12;text-wrap:balance}
+h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.lead{color:var(--soft);max-width:62ch;font-size:1.06rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:var(--teal);color:#fff;font:700 1rem var(--fb);text-decoration:none;transition:transform .2s,background .2s;border:0;cursor:pointer}
+.btn:hover{background:var(--teal-d);transform:translateY(-2px)}
+.btn-line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:var(--sand)}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+
+/* section header: same pattern everywhere */
+.sh{display:grid;gap:10px;margin-bottom:34px;max-width:760px}
+.sh .num{display:flex;align-items:center;gap:10px;font-weight:800;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sun-d)}
+.sh .num i{font-style:normal;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);color:#fff;letter-spacing:0}
+
+/* header + section nav */
+.top{position:sticky;top:0;z-index:30;background:rgba(255,253,249,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
+.brand{font:400 1.2rem var(--fd)} .brand b{color:var(--teal);font-weight:400}
+.top .btn{padding:9px 18px;font-size:.9rem}
+.nav{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;font-weight:700;font-size:.86rem;color:var(--soft);text-decoration:none;padding:6px 12px;border-radius:999px}
+.nav a:hover,.nav a.on{background:var(--sand);color:var(--ink)}
+
+/* 1. hero */
+.hero{padding-block:48px 56px}
+.hero-grid{display:grid;gap:36px;align-items:center}
+@media(min-width:940px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:52px}}
+.tag{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);background:var(--teal-l);padding:6px 12px;border-radius:999px}
+.hero h1{font-size:clamp(2.8rem,7.5vw,4.6rem);margin-top:16px}
+.hero .subtitle{font:400 clamp(1.15rem,2.4vw,1.45rem)/1.35 var(--fd);color:var(--teal);margin-top:6px}
+.hero .lead{margin-top:18px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:26px}
+.facts div{background:var(--sand);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font:400 1.15rem var(--fd)} .facts span{font-size:.82rem;color:var(--soft)}
+@media(max-width:520px){.facts{grid-template-columns:1fr}}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-pic{position:relative}
+.hero-pic img{width:100%;aspect-ratio:4/3.3;object-fit:cover;border-radius:24px}
+.hero-pic figcaption{position:absolute;left:16px;bottom:16px;background:rgba(255,253,249,.94);border-radius:12px;padding:8px 12px;font-size:.88rem}
+.hero-pic figcaption b{font:700 1.3rem var(--fh);color:var(--sun-d);display:block;line-height:1}
+
+/* logos */
+.strip{background:var(--sand);padding-block:20px}
+.strip p{font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
+.marquee{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.track{display:flex;width:max-content;gap:44px;align-items:center;animation:slide 60s linear infinite}
+.dup{display:flex;gap:44px;align-items:center}
+.marquee:hover .track{animation-play-state:paused}
+.track img{height:44px;width:auto;max-width:150px;object-fit:contain;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.1);opacity:.75;transition:filter .25s,opacity .25s}
+.track img:hover{filter:none;opacity:1}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* 2. challenges */
+.ch-grid{display:grid;gap:14px}
+@media(min-width:700px){.ch-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.ch-grid{grid-template-columns:repeat(3,1fr)}}
+.ch{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;align-content:start}
+.ch .pb{font-weight:800;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:#B2533E}
+.ch h3{font-size:1.2rem}
+.ch .fix{border-top:1px dashed var(--line);padding-top:10px;font-size:.94rem;color:var(--soft)}
+.ch .fix b{color:var(--teal)}
+
+/* 3. program */
+.program{background:var(--sand)}
+.hint{color:var(--soft);font-size:.92rem;margin:-18px 0 18px}
+.days{display:grid;gap:18px}
+@media(min-width:880px){.days{grid-template-columns:1fr 1fr}}
+.day{background:#fff;border-radius:20px;padding:24px}
+.day-h{display:flex;align-items:baseline;gap:12px;padding-bottom:12px;border-bottom:2px solid var(--teal)}
+.day-h span{font-weight:800;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-d)}
+.day-h h3{font-size:1.45rem}
+.day ol{padding:0;list-style:none;counter-reset:m}
+.day ol[start="5"]{counter-reset:m 4}
+.day ol>li{counter-increment:m;border-bottom:1px solid var(--line);position:relative;padding-left:44px}
+.day ol>li::before{content:counter(m);position:absolute;left:0;top:14px;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.day summary{display:block;list-style:none;cursor:pointer;padding:12px 32px 12px 0;position:relative}
+.day summary::-webkit-details-marker,.gmod summary::-webkit-details-marker,.faq summary::-webkit-details-marker{display:none}
+.day summary b{display:block}.day summary span{display:block;color:var(--soft);font-size:.92rem}
+.day summary::after,.gmod summary::after{content:"+";position:absolute;right:0;top:14px;width:24px;height:24px;border-radius:50%;background:var(--sand);color:var(--teal);display:grid;place-items:center;font-weight:800}
+.day details[open] summary::after,.gmod[open] summary::after{content:"–";background:var(--teal);color:#fff}
+.day summary:hover b{color:var(--teal)}
+.pts{margin:0 0 14px;padding:12px 16px 12px 30px;background:var(--sand);border-radius:12px;display:grid;gap:5px;font-size:.95rem}
+.pts li::marker{color:var(--sun)}
+.outcomes{margin-top:18px;background:var(--teal);color:#fff;border-radius:20px;padding:24px}
+.outcomes h3{font-size:1.3rem}
+.outcomes ul{list-style:none;padding:0;margin-top:14px;display:grid;gap:10px}
+@media(min-width:700px){.outcomes ul{grid-template-columns:repeat(2,1fr)}}
+.outcomes li{display:flex;gap:10px;align-items:flex-start}
+.outcomes li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.75rem;margin-top:3px}
+
+/* 4. formats */
+.formats{display:grid;gap:16px}
+@media(min-width:860px){.formats{grid-template-columns:1fr 1fr}}
+.fmt{border:1px solid var(--line);border-radius:20px;padding:24px;display:grid;gap:10px;align-content:start;background:#fff}
+.fmt.main{border:2px solid var(--teal)}
+.fmt .len{display:inline-block;justify-self:start;font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;background:var(--teal);color:#fff;padding:5px 10px;border-radius:999px}
+.fmt.alt .len{background:var(--sun)}
+.fmt h3{font-size:1.45rem}
+.fmt dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0 0;font-size:.95rem}
+.fmt dt{font-weight:800;color:var(--soft)} .fmt dd{margin:0}
+.gmod{border-top:1px solid var(--line)}
+.gmod summary{display:block;list-style:none;cursor:pointer;padding:12px 32px 12px 0;position:relative;font-weight:700}
+
+/* 5. approach */
+.approach{background:var(--sand)}
+.quote{background:var(--teal);color:#fff;border-radius:22px;padding:28px 30px}
+.quote blockquote{font:400 clamp(1.25rem,2.8vw,1.75rem)/1.4 var(--fd)}
+.quote cite{display:block;margin-top:12px;font:700 1.4rem var(--fh);font-style:normal;color:#F4C77A}
+.methods{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{font:700 .95rem var(--fb);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;color:var(--ink);transition:.15s}
+.chip:hover{border-color:var(--teal)}
+.chip[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.method-panel{margin-top:14px;display:grid;gap:16px;align-items:center;background:#fff;border-radius:18px;padding:16px}
+@media(min-width:640px){.method-panel{grid-template-columns:220px 1fr}}
+.method-panel img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.method-panel b{display:block;font:400 1.3rem var(--fd);margin-bottom:4px}
+.method-panel p{color:var(--soft)}
+
+/* 6. results */
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.gallery figure{display:grid;gap:6px}
+.zoom{all:unset;display:block;cursor:zoom-in;border-radius:14px;overflow:hidden}
+.zoom:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.zoom img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .3s}
+.zoom:hover img{transform:scale(1.04)}
+.gallery figcaption{font-size:.88rem;color:var(--soft)}
+.videos{display:grid;gap:16px;margin-top:28px}
+@media(min-width:860px){.videos{grid-template-columns:repeat(3,1fr)}}
+.vcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px;display:grid;gap:10px;align-content:start}
+.vcard video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--ink);max-height:520px}
+.vcard p{padding:0 6px 4px;font-size:.92rem;color:var(--soft)} .vcard b{display:block;color:var(--ink);font-size:1rem}
+.vcard.feature{border:2px solid var(--teal)}
+.vcard .label{display:inline-block;margin:0 6px;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--sun);padding:4px 9px;border-radius:999px;justify-self:start}
+
+/* 7. trainer */
+.trainer{background:var(--sand)}
+.trainer-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:860px){.trainer-grid{grid-template-columns:.8fr 1.2fr;gap:54px}}
+.trainer-grid img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:24px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stats div{background:#fff;border-radius:14px;padding:12px 14px}
+.stats b{display:block;font:400 1.6rem/1 var(--fd);color:var(--teal)} .stats span{font-size:.84rem;color:var(--soft)}
+
+/* 8. faq + contact */
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px;font:400 1.15rem var(--fd)}
+.faq summary::after{content:"+";color:var(--sun-d);font:800 1.1rem var(--fb)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{color:var(--soft);margin-top:8px;max-width:65ch}
+.contact{background:var(--ink);color:#fff}
+.contact .sh .num{color:#F4C77A}
+.contact .lead{color:#CFC4BA}
+.contact-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:880px){.contact-grid{grid-template-columns:1fr 1fr}}
+.slot{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px;display:grid;gap:10px}
+.slot p{color:var(--soft)} .slot .btn{justify-self:start;margin-top:6px}
+footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
+
+
+/* --- modern pass --- */
+.nav a{transition:background .2s,color .2s}
+.nav a:hover{background:var(--teal-l);color:var(--teal)}
+.nav a.on{background:var(--teal);color:#fff}
+.top .btn{box-shadow:0 4px 14px rgba(29,92,99,.25)}
+.btn{box-shadow:0 6px 18px rgba(29,92,99,.22)}
+.btn:hover{box-shadow:0 10px 24px rgba(29,92,99,.3)}
+.btn-line{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-line:hover{background:var(--ink);color:#fff}
+.hero{background:radial-gradient(900px 420px at 85% 0%,rgba(227,155,45,.14),transparent 60%),radial-gradient(700px 400px at 0% 100%,rgba(29,92,99,.08),transparent 60%)}
+.mosaic{position:relative;display:grid;gap:10px;grid-template-columns:1.3fr 1fr;grid-template-rows:200px 150px 150px}
+.mosaic .zoom{border-radius:18px;overflow:hidden;box-shadow:0 10px 26px rgba(42,36,32,.14)}
+.mosaic img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
+.m1{grid-row:1/3}.m2{grid-row:1/2}.m3{grid-row:2/4}.m4{grid-row:3/4}
+.badge{position:absolute;left:-14px;bottom:24px;background:var(--sun);color:#fff;border-radius:16px;padding:10px 16px;font-size:.82rem;font-weight:700;box-shadow:0 10px 24px rgba(185,118,26,.35)}
+.badge b{display:block;font:400 1.6rem/1 var(--fd)}
+@media(max-width:600px){.mosaic{grid-template-rows:150px 110px 110px}.badge{left:8px}}
+.facts div{transition:transform .2s,background .2s}
+.facts div:hover{background:var(--teal-l);transform:translateY(-3px)}
+.ch{position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
+.ch::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--sun));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ch:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(42,36,32,.12);border-color:transparent}
+.ch:hover::before{transform:scaleX(1)}
+.ch-n{position:absolute;right:18px;top:12px;font:400 2.4rem/1 var(--fd);color:var(--sand);transition:color .25s}
+.ch:hover .ch-n{color:var(--teal-l)}
+.band{overflow:hidden;padding-block:6px;background:var(--paper)}
+.band-track{display:flex;gap:10px;width:max-content;animation:slide 70s linear infinite}
+.band:hover .band-track{animation-play-state:paused}
+.band img{height:180px;width:260px;object-fit:cover;border-radius:14px}
+.day{transition:box-shadow .25s}
+.day:hover{box-shadow:0 14px 30px rgba(42,36,32,.08)}
+.day ol>li{transition:background .2s}
+.day ol>li:hover{background:rgba(220,235,234,.45)}
+.day details[open]{background:transparent}
+.day details[open] summary b{color:var(--teal)}
+.day summary::after,.gmod summary::after{transition:background .2s,color .2s,transform .2s}
+.day summary:hover::after,.gmod summary:hover::after{background:var(--teal);color:#fff}
+.fmt{overflow:hidden;transition:transform .25s,box-shadow .25s}
+.fmt:hover{transform:translateY(-4px);box-shadow:0 18px 36px rgba(42,36,32,.12)}
+.fmt-pic{width:calc(100% + 48px);margin:-24px -24px 6px;height:190px;object-fit:cover}
+.gmod summary:hover{color:var(--teal)}
+.chip:hover{background:var(--teal-l);color:var(--teal);border-color:var(--teal)}
+.chip[aria-pressed="true"]:hover{background:var(--teal-d);color:#fff}
+.method-panel{box-shadow:0 10px 26px rgba(42,36,32,.08);animation:fade .35s ease}
+@keyframes fade{from{opacity:.3;transform:translateY(6px)}to{opacity:1;transform:none}}
+.gallery figure{position:relative}
+.gallery .zoom{position:relative}
+.gallery .zoom::after{content:"View";position:absolute;inset:0;display:grid;place-items:center;background:rgba(29,92,99,.55);color:#fff;font-weight:800;letter-spacing:.06em;opacity:0;transition:opacity .25s}
+.gallery .zoom:hover::after{opacity:1}
+.videos.two{grid-template-columns:1fr}
+@media(min-width:700px){.videos.two{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center}}
+.vcard{transition:transform .25s,box-shadow .25s}
+.vcard:hover{transform:translateY(-4px);box-shadow:0 16px 32px rgba(42,36,32,.12)}
+.stats div{transition:transform .2s,background .2s}
+.stats div:hover{transform:translateY(-3px);background:var(--teal-l)}
+.faq details{transition:background .2s;padding-inline:12px;border-radius:12px}
+.faq details:hover{background:var(--sand)}
+.faq details[open]{background:var(--sand)}
+.faq summary:hover{color:var(--teal)}
+.trainer-grid img{box-shadow:16px 16px 0 var(--teal-l)}
+.quote{position:relative;overflow:hidden}
+.quote::after{content:"\201C";position:absolute;right:24px;top:-30px;font:400 11rem/1 var(--fd);color:rgba(255,255,255,.08)}
+
+
+/* --- attractive pass --- */
+.hero{background:linear-gradient(135deg,#123E43 0%,#1D5C63 55%,#2B6E6A 100%);color:#fff;padding-block:56px 70px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(227,155,45,.35),transparent 65%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero .tag{background:rgba(255,255,255,.12);color:#F4C77A}
+.hero h1{color:#fff;font-size:clamp(3rem,8vw,5.2rem)}
+.hero h1::after{content:"";display:block;width:110px;height:6px;border-radius:6px;background:var(--sun);margin-top:14px}
+.hero .subtitle{color:#F4C77A}
+.hero .lead{color:#D6E6E4}
+.hero .facts div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.hero .facts div:hover{background:rgba(255,255,255,.16)}
+.hero .facts b{color:#fff}.hero .facts span{color:#BFD6D3}
+.hero .btn{background:var(--sun);color:#2A2420;box-shadow:0 8px 22px rgba(227,155,45,.4)}
+.hero .btn:hover{background:#F0AC44}
+.hero .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.hero .btn-line:hover{background:#fff;color:var(--teal)}
+.mosaic .zoom{border:3px solid rgba(255,255,255,.18)}
+.numbers{background:var(--paper);border-bottom:1px solid var(--line)}
+.numbers-in{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+@media(min-width:800px){.numbers-in{grid-template-columns:repeat(4,1fr)}}
+.numbers-in div{padding:26px 18px;text-align:center;border-right:1px solid var(--line)}
+.numbers-in div:last-child{border-right:0}
+.numbers-in b{display:block;font:400 clamp(2rem,4.4vw,2.9rem)/1 var(--fd);color:var(--teal);font-variant-numeric:tabular-nums}
+.numbers-in span{font-size:.86rem;color:var(--soft)}
+.ch-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--teal-l);color:var(--teal);transition:background .25s,color .25s,transform .25s}
+.ch-ic svg{width:24px;height:24px}
+.ch:hover .ch-ic{background:var(--teal);color:#fff;transform:rotate(-6deg)}
+.ch{grid-template-columns:1fr}
+.program{background:linear-gradient(180deg,#123E43,#1D5C63);color:#fff}
+.program .sh .num{color:#F4C77A}
+.program .hint{color:#BFD6D3}
+.program .day{color:var(--ink)}
+.program .outcomes{background:#fff;color:var(--ink)}
+.program .outcomes h3{color:var(--teal)}
+.band img{transition:transform .3s}.band img:hover{transform:scale(1.04)}
+.approach-grid{display:grid;gap:28px;align-items:stretch}
+@media(min-width:900px){.approach-grid{grid-template-columns:.8fr 1.2fr;gap:36px}}
+.approach-pic img{width:100%;height:100%;min-height:280px;object-fit:cover;border-radius:22px;box-shadow:14px 14px 0 var(--teal-l)}
+.approach .methods{margin-top:20px}
+@media(min-width:900px){.gallery{grid-auto-rows:170px}.gallery figure:nth-child(1){grid-column:span 2;grid-row:span 2}.gallery figure:nth-child(6){grid-column:span 2}}
+@media(min-width:900px){.gallery .zoom,.gallery .zoom img{height:100%}.gallery .zoom img{aspect-ratio:auto}.gallery figure{grid-template-rows:1fr auto}}
+.contact{background:linear-gradient(135deg,#2A2420,#3A2F28);position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;inset:0;background:url(img/hall-wide.jpg) center/cover;opacity:.12}
+.contact .wrap{position:relative}
+.slot{box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.sh h2{position:relative}
+
+.lightbox{position:fixed;inset:0;z-index:60;background:rgba(30,25,22,.9);display:grid;place-items:center;padding:24px}
+.lightbox figure{background:#fff;padding:10px 10px 12px;border-radius:10px;max-width:min(1000px,100%)}
+.lightbox img{max-height:78vh;width:auto;margin:auto;border-radius:6px}
+.lightbox figcaption{text-align:center;margin-top:8px;font-weight:700}
+.lb-close{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.5rem;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row"><span class="brand">The Missing <b>P</b></span><a class="btn" href="#contact">Book a call</a></div>
+  <nav class="wrap nav" aria-label="Page sections">
+    <a href="#about">The program</a><a href="#challenges">Challenges</a><a href="#program">Two days</a><a href="#formats">Formats</a><a href="#approach">Approach</a><a href="#results">Results</a><a href="#trainer">Trainer</a><a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <!-- 1. WHAT IT IS -->
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Corporate workshop by The Missing P</span>
+        <h1>Reinvent Yourself</h1>
+        <p class="subtitle">Personal Leadership &amp; Effective Management</p>
+        <p class="lead">A two-day workshop that gives your people the mindset and skill set to handle workplace challenges. Participants learn to take ownership, align their work with organisational goals, manage expectations, work through conflict and lead with purpose.</p>
+        <div class="facts">
+          <div><b>2 days</b><span>8 practical modules</span></div>
+          <div><b>Who it's for</b><span>Officers, supervisors, managers</span></div>
+          <div><b>Delivered</b><span>On-site, anywhere in Pakistan</span></div>
+        </div>
+        <div class="ctas"><a class="btn" href="#contact">Plan it for your team →</a><a class="btn btn-line" href="#program">See the two days</a></div>
+      </div>
+      <div class="mosaic">
+        <button type="button" class="zoom m1" data-src="img/group-certs.jpg" data-cap="End of the workshop"><img src="img/group-certs.jpg" alt="Workshop participants celebrating"></button>
+        <button type="button" class="zoom m2" data-src="img/helium-up.jpg" data-cap="Team challenge"><img src="img/helium-up.jpg" alt="Team challenge"></button>
+        <button type="button" class="zoom m3" data-src="img/usman-mic.jpg" data-cap="Communicate to Connect"><img src="img/usman-mic.jpg" alt="Usman Gulzari facilitating"></button>
+        <button type="button" class="zoom m4" data-src="img/sticky-notes.jpg" data-cap="Group activity"><img src="img/sticky-notes.jpg" alt="Group activity with sticky notes"></button>
+        <span class="badge"><b>125+</b>organisations trained</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="strip">
+    <div class="wrap"><p>Teams we've worked with</p></div>
+    <div class="marquee"><div class="track">
+      <img src="logos/lci.png" alt="LCI"><img src="logos/suzuki.png" alt="Suzuki"><img src="logos/fatima.png" alt="Fatima Group"><img src="logos/engro.png" alt="Engro"><img src="logos/hbl.png" alt="HBL"><img src="logos/ubl.png" alt="UBL"><img src="logos/meezan.png" alt="Meezan Bank"><img src="logos/telenor.png" alt="Telenor"><img src="logos/jazz.png" alt="Jazz"><img src="logos/national-foods.png" alt="National Foods"><img src="logos/shan.png" alt="Shan Foods"><img src="logos/ke.png" alt="K-Electric"><img src="logos/hubco.png" alt="HUBCO"><img src="logos/hino.png" alt="Hino"><img src="logos/attock.png" alt="Attock"><img src="logos/millat.png" alt="Millat Tractors"><img src="logos/descon.png" alt="Descon"><img src="logos/national-engineers.png" alt="National Engineers">
+      <span class="dup" aria-hidden="true"><img src="logos/lci.png" alt=""><img src="logos/suzuki.png" alt=""><img src="logos/fatima.png" alt=""><img src="logos/engro.png" alt=""><img src="logos/hbl.png" alt=""><img src="logos/ubl.png" alt=""><img src="logos/meezan.png" alt=""><img src="logos/telenor.png" alt=""><img src="logos/jazz.png" alt=""><img src="logos/national-foods.png" alt=""><img src="logos/shan.png" alt=""><img src="logos/ke.png" alt=""><img src="logos/hubco.png" alt=""><img src="logos/hino.png" alt=""><img src="logos/attock.png" alt=""><img src="logos/millat.png" alt=""><img src="logos/descon.png" alt=""><img src="logos/national-engineers.png" alt=""></span>
+    </div></div>
+  </div>
+
+  <div class="numbers">
+    <div class="wrap numbers-in">
+      <div><b data-n="14">14</b><span>years of training teams</span></div>
+      <div><b data-n="125" data-s="+">125+</b><span>organisations</span></div>
+      <div><b data-n="2000" data-s="+">2,000+</b><span>trainings delivered</span></div>
+      <div><b data-n="50000" data-s="+">50,000+</b><span>professionals trained</span></div>
+    </div>
+  </div>
+
+  <!-- 2. CHALLENGES -->
+  <section id="challenges">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>1</i>The challenges it solves</span><h2>Six problems we see in most teams, and what changes</h2></div>
+      <div class="ch-grid">
+        <article class="ch"><span class="ch-n">01</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 4v5c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="pb">Challenge</span><h3>Blame instead of ownership</h3><p class="fix"><b>After:</b> people take 100% responsibility for results and focus on what they can control.</p></article>
+        <article class="ch"><span class="ch-n">02</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></span><span class="pb">Challenge</span><h3>Stress turning into anxiety</h3><p class="fix"><b>After:</b> complaints become goals, and pressure is handled with a calmer, growth mindset.</p></article>
+        <article class="ch"><span class="ch-n">03</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="pb">Challenge</span><h3>Busy, but not productive</h3><p class="fix"><b>After:</b> work is prioritised and aligned with organisational goals, so the important things get done.</p></article>
+        <article class="ch"><span class="ch-n">04</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg></span><span class="pb">Challenge</span><h3>Poor communication</h3><p class="fix"><b>After:</b> people listen to understand and communicate in a way that builds trust.</p></article>
+        <article class="ch"><span class="ch-n">05</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/><path d="M5 21h14"/></svg></span><span class="pb">Challenge</span><h3>Difficulty managing upwards</h3><p class="fix"><b>After:</b> staff manage expectations, show their work and influence without authority.</p></article>
+        <article class="ch"><span class="ch-n">06</span><span class="ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/><circle cx="12" cy="12" r="9"/></svg></span><span class="pb">Challenge</span><h3>Conflict that turns personal</h3><p class="fix"><b>After:</b> disagreements are handled calmly, with common ground found on interests, not positions.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" aria-label="Workshop photos">
+    <div class="band-track">
+      <img src="img/hall-wide.jpg" alt=""><img src="img/helium-stick.jpg" alt=""><img src="img/frontline-group.jpg" alt=""><img src="img/room-session.jpg" alt=""><img src="img/usman-open-arms.jpg" alt=""><img src="img/mountain-map.jpg" alt=""><img src="img/hand-raised.jpg" alt="">
+      <img src="img/hall-wide.jpg" alt=""><img src="img/helium-stick.jpg" alt=""><img src="img/frontline-group.jpg" alt=""><img src="img/room-session.jpg" alt=""><img src="img/usman-open-arms.jpg" alt=""><img src="img/mountain-map.jpg" alt=""><img src="img/hand-raised.jpg" alt="">
+    </div>
+  </div>
+
+  <!-- 3. PROGRAM -->
+  <section class="program" id="program">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>2</i>The program</span><h2>Day 1: lead yourself. Day 2: work with others.</h2></div>
+      <p class="hint">Tap any module to see what's covered.</p>
+      <div class="days">
+        <div class="day">
+          <div class="day-h"><span>Day 1</span><h3>Personal Leadership</h3></div>
+          <ol>
+            <li><details><summary><b>Personal Leadership</b><span>Self-awareness, commitment and moving away from mediocrity</span></summary><ul class="pts"><li>Walk away from 97%</li><li>If our potential is unlimited, why is our life so limited?</li><li>The Ladder of Learning &amp; the Johari Window</li><li>Motivation vs inspiration</li><li>Are we driven by compliance or commitment?</li><li>The Rider &amp; the Elephant</li></ul></details></li>
+            <li><details><summary><b>Embracing the Mindset</b><span>Growth mindset and mental agility</span></summary><ul class="pts"><li>Change the way you look at things, the things you look at change</li><li>Facts vs beliefs: the power of interpretation</li><li>Fixed vs growth mindset (practical)</li><li>Mental agility: quickness to respond</li></ul></details></li>
+            <li><details><summary><b>Turning Gripes into Goals</b><span>Responsibility and focusing on controllables</span></summary><ul class="pts"><li>Chashma: a new way of seeing the situation</li><li>Outcome = Event + Response</li><li>100% responsibility = 0 blame</li><li>Focusing on controllables</li><li>Group activity: the ball passing challenge</li></ul></details></li>
+            <li><details><summary><b>Getting Things Done</b><span>Priorities, time and productivity</span></summary><ul class="pts"><li>Aligning efforts with organisational goals</li><li>Strategic vs tactical</li><li>Eisenhower Matrix and the Pareto Principle</li><li>Eat that Frog, Kanban, time blocking</li><li>Efficiency + effectiveness = productivity</li><li>The four steps of monkey management</li></ul></details></li>
+          </ol>
+        </div>
+        <div class="day">
+          <div class="day-h"><span>Day 2</span><h3>Effective Management</h3></div>
+          <ol start="5">
+            <li><details><summary><b>Communicate to Connect</b><span>Communication that builds trust</span></summary><ul class="pts"><li>Role-plays of challenging situations</li><li>Pre-requisites of effective communication</li><li>WIIFM: What's In It For Me</li><li>People are different, not difficult</li><li>Reflective listening</li></ul></details></li>
+            <li><details><summary><b>Managing Upwards</b><span>Expectations and influence without authority</span></summary><ul class="pts"><li>The art of influencing without authority</li><li>The five critical steps of upper management</li><li>Two ways to bring change: push or inspire</li><li>Aggressive, assertive and submissive styles</li><li>How to start a conversation with your manager and show your work</li><li>Role-play: a conversation with your manager</li></ul></details></li>
+            <li><details><summary><b>Conflict Management</b><span>Finding common ground</span></summary><ul class="pts"><li>React vs respond, and managing anger</li><li>The Thomas-Kilmann conflict model, applied</li><li>Role-play: feedback that influences behaviour</li><li>Positions vs interests: the core of negotiation</li><li>A simple strategy to make others listen</li></ul></details></li>
+            <li><details><summary><b>Role-Plays</b><span>Practical application</span></summary><ul class="pts"><li>Real situations from your workplace, practised in the room</li><li>Feedback from the facilitator and the group</li></ul></details></li>
+          </ol>
+        </div>
+      </div>
+      <div class="outcomes">
+        <h3>By the end of the two days, participants will be</h3>
+        <ul>
+          <li>Leading themselves with ownership and a victor mindset</li>
+          <li>Aligning their efforts with organisational goals</li>
+          <li>Turning stress and complaints into goals</li>
+          <li>Getting things done with strategic and tactical tools</li>
+          <li>Communicating clearly and confidently</li>
+          <li>Finding common ground in conflict</li>
+          <li>Managing expectations and managing upwards</li>
+          <li>Maximising their influence at work</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FORMATS -->
+  <section id="formats">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>3</i>Formats</span><h2>Choose the version that fits your team</h2></div>
+      <div class="formats">
+        <article class="fmt main">
+          <img class="fmt-pic" src="img/group-clap.jpg" alt="Reinvent Yourself participants">
+          <span class="len">2 days</span>
+          <h3>Reinvent Yourself</h3>
+          <p class="lead">The full program on personal leadership and effective management.</p>
+          <dl><dt>For</dt><dd>Officers, supervisors and managers</dd><dt>Modules</dt><dd>8 (see the two days above)</dd><dt>Includes</dt><dd>Workshop manual and certificates</dd></dl>
+        </article>
+        <article class="fmt alt">
+          <img class="fmt-pic" src="img/frontline-group.jpg" alt="Frontline development program group">
+          <span class="len">1 day</span>
+          <h3>Gear Up for Excellence</h3>
+          <p class="lead">A frontline development program built on realistic workplace situations, role-plays and simulations.</p>
+          <dl><dt>For</dt><dd>Frontline professionals</dd><dt>Modules</dt><dd>4, listed below</dd><dt>Includes</dt><dd>Workshop manual and certificates</dd></dl>
+          <div>
+            <details class="gmod"><summary>1. The Inner Game of Leadership</summary><ul class="pts"><li>Ice-breaker and introduction</li><li>Facts vs stories: the power of interpretation</li><li>Managing overwhelm: focusing on controllables</li><li>Event + Response = Outcome</li><li>Activity: My Professional Avatar</li></ul></details>
+            <details class="gmod"><summary>2. Emotional Agility</summary><ul class="pts"><li>Fixed vs growth mindset (practical)</li><li>Tools of adaptability and staying in the growth zone</li><li>Managing workplace frustrations and emotional triggers</li><li>Role-play: showing grace under fire</li></ul></details>
+            <details class="gmod"><summary>3. Communicate to Connect</summary><ul class="pts"><li>Role-plays: challenging workplace conversations</li><li>Reflective listening: listening to understand</li><li>Assertive vs aggressive vs submissive</li><li>Role-play: a team member who keeps coming late</li></ul></details>
+            <details class="gmod"><summary>4. The Art of Influencing</summary><ul class="pts"><li>Two ways to bring change: push or inspire</li><li>How to start a conversation with impact</li><li>Role-play: influencing without authority</li></ul></details>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. APPROACH -->
+  <section class="approach" id="approach">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>4</i>How it's taught</span><h2>Short lectures. Lots of practice.</h2></div>
+      <div class="approach-grid"><div class="approach-pic"><img src="img/helium-up.jpg" alt="Participants in a team challenge"></div><div><div class="quote">
+        <blockquote>"Learning cannot be enforced. Our job is to create an environment where participants choose to learn, grow and commit to transform themselves."</blockquote>
+        <cite>Usman Gulzari</cite>
+      </div>
+      <div class="methods" role="group" aria-label="Methods">
+        <button type="button" class="chip" data-i="0" aria-pressed="true">Fun building activities</button>
+        <button type="button" class="chip" data-i="1" aria-pressed="false">Mind games</button>
+        <button type="button" class="chip" data-i="2" aria-pressed="false">Physical games</button>
+        <button type="button" class="chip" data-i="3" aria-pressed="false">Group activities</button>
+        <button type="button" class="chip" data-i="4" aria-pressed="false">Role-plays &amp; challenges</button>
+      </div>
+      <div class="method-panel" id="mpanel" aria-live="polite"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 6. RESULTS -->
+  <section id="results">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>5</i>Results</span><h2>From recent workshops</h2><p class="lead">Tap a photo to see it larger.</p></div>
+      <div class="gallery">
+        <figure><button type="button" class="zoom" data-src="img/lci-banner.jpg" data-cap="Reinvent Yourself at LCI"><img src="img/lci-banner.jpg" alt="Reinvent Yourself group at LCI"></button><figcaption>Reinvent Yourself at LCI</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/usman-mic.jpg" data-cap="Communicate to Connect"><img src="img/usman-mic.jpg" alt="Usman Gulzari speaking to the room"></button><figcaption>Communicate to Connect</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/helium-up.jpg" data-cap="Team challenge"><img src="img/helium-up.jpg" alt="Team doing the helium stick challenge"></button><figcaption>Team challenge</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/sticky-notes.jpg" data-cap="Group activity"><img src="img/sticky-notes.jpg" alt="Participants working with sticky notes"></button><figcaption>Group activity</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/mountain-map.jpg" data-cap="Frontline development program"><img src="img/mountain-map.jpg" alt="Usman guiding a table exercise"></button><figcaption>Frontline development program</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/room-session.jpg" data-cap="In session"><img src="img/room-session.jpg" alt="Workshop room with teams at round tables"></button><figcaption>In session</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/hand-raised.jpg" data-cap="Every voice counts"><img src="img/hand-raised.jpg" alt="Participant raising a hand"></button><figcaption>Every voice counts</figcaption></figure>
+        <figure><button type="button" class="zoom" data-src="img/group-clap.jpg" data-cap="End of the workshop"><img src="img/group-clap.jpg" alt="Workshop group photo"></button><figcaption>End of the workshop</figcaption></figure>
+      </div>
+      <div class="videos two">
+        
+        <div class="vcard"><video src="vid/suzuki-reel.mp4" poster="vid/suzuki-poster.jpg" controls playsinline preload="none"></video><p><b>Workshop highlights</b>Inside a recent session</p></div>
+        <div class="vcard"><video src="vid/reel-2.mp4" poster="vid/reel-2-poster.jpg" controls playsinline preload="none"></video><p><b>In the room</b>Participants at work</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. TRAINER -->
+  <section class="trainer" id="trainer">
+    <div class="wrap trainer-grid">
+      <img src="img/usman-open-arms.jpg" alt="Usman Gulzari facilitating an activity">
+      <div>
+        <div class="sh" style="margin-bottom:0"><span class="num"><i>6</i>Your facilitator</span><h2>Usman Gulzari</h2></div>
+        <p class="lead" style="margin-top:14px">Lead Trainer at The Missing P. Author of <i>Wings to Fly</i>, and named in <i>Change Makers</i> among the 33 most influential personalities.</p>
+        <div class="stats"><div><b>14</b><span>years</span></div><div><b>125+</b><span>organisations</span></div><div><b>2,000+</b><span>trainings</span></div><div><b>50,000+</b><span>professionals</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <div class="sh"><span class="num"><i>7</i>Questions</span><h2>What HR teams usually ask</h2></div>
+      <details><summary>Can the program be tailored to our company?</summary><p>Yes. We start with a short needs call and build the examples and role-plays around your team's real situations.</p></details>
+      <details><summary>Should we choose one day or two?</summary><p>Two days (Reinvent Yourself) for officers, supervisors and managers. One day (Gear Up for Excellence) for frontline teams.</p></details>
+      <details><summary>Where is it delivered?</summary><p>At your premises or a venue of your choice, anywhere in Pakistan.</p></details>
+      <details><summary>What do participants receive?</summary><p>A workshop manual and a certificate.</p></details>
+    </div>
+  </section>
+
+  <!-- 9. CONTACT -->
+  <section class="contact" id="contact">
+    <div class="wrap contact-grid">
+      <div><div class="sh"><span class="num"><i>8</i>Next step</span><h2>Let's plan this for your team</h2></div><p class="lead">Tell us about your team, then pick a time for a short call.</p></div>
+      <div class="slot"><b>Lead form + Calendly go here</b><p>Same setup as the Retreat page: team size, goals, timeline and your role, then the booking calendar.</p><a class="btn" href="#contact">Book a call →</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">The Missing P · Empowering Human Potential · themissingp.com</div></footer>
+
+<script>
+(function(){
+  var M=[["Fun building activities","Ice-breakers and energisers that relax the room early, so even quiet participants start speaking up.","img/group-certs.jpg"],
+         ["Mind games","Short exercises that show how we mix up facts and stories, and how our interpretation shapes the outcome.","img/hand-raised.jpg"],
+         ["Physical games","Team challenges where everyone has to move together, such as the ball passing challenge.","img/helium-up.jpg"],
+         ["Group activities","Table work where teams apply the ideas to their own jobs, such as My Professional Avatar and the productivity activity.","img/sticky-notes.jpg"],
+         ["Role-plays & challenges","Real workplace situations practised in the room: a conversation with your manager, a team member who keeps coming late, staying calm under pressure.","img/usman-mic.jpg"]];
+  var panel=document.getElementById('mpanel'),chips=document.querySelectorAll('.chip');
+  function show(i){chips.forEach(function(c,j){c.setAttribute('aria-pressed',j===i)});var m=M[i];
+    panel.innerHTML='<img src="'+m[2]+'" alt=""><div><b>'+m[0]+'</b><p>'+m[1]+'</p></div>';}
+  chips.forEach(function(c){c.addEventListener('click',function(){show(+c.dataset.i)})});show(0);
+
+  var lb=document.createElement('div');lb.className='lightbox';lb.hidden=true;
+  lb.innerHTML='<button type="button" class="lb-close" aria-label="Close">×</button><figure><img alt=""><figcaption></figcaption></figure>';
+  document.body.appendChild(lb);
+  document.addEventListener('click',function(e){var z=e.target.closest('.zoom');
+    if(z){lb.querySelector('img').src=z.dataset.src;lb.querySelector('figcaption').textContent=z.dataset.cap;lb.hidden=false;return;}
+    if(!lb.hidden&&(e.target===lb||e.target.closest('.lb-close')))lb.hidden=true;});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.hidden=true});
+
+  var links=document.querySelectorAll('.nav a');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id)})}})},{rootMargin:'-40% 0px -55% 0px'});
+    document.querySelectorAll('main section[id]').forEach(function(s){io.observe(s)});
+  }
+  var nums=document.querySelectorAll('.numbers b[data-n]');
+  if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var done=false,io2=new IntersectionObserver(function(es){if(done||!es[0].isIntersecting)return;done=true;
+      nums.forEach(function(el){var t=+el.dataset.n,sf=el.dataset.s||'',st=null;
+        function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+sf;if(p<1)requestAnimationFrame(f)}
+        requestAnimationFrame(f)})},{threshold:.4});
+    var nb=document.querySelector('.numbers'); if(nb) io2.observe(nb);
+  }
+})();
+</script>
+</body>
+</html>
