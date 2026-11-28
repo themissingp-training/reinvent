@@ -181,6 +181,23 @@ h2{font-size:clamp(1.8rem,4vw,2.6rem)}
 @media(min-width:880px){.contact-grid{grid-template-columns:1fr 1fr}}
 .slot{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px;display:grid;gap:10px}
 .slot p{color:var(--soft)} .slot .btn{justify-self:start;margin-top:6px}
+.slot form{display:grid;gap:8px}
+.fq{font-weight:700;color:var(--ink)!important;margin-top:4px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills input{position:absolute;opacity:0;pointer-events:none}
+.pills span{display:inline-block;padding:8px 14px;border:1.5px solid var(--line);border-radius:999px;font-size:.9rem;cursor:pointer;transition:.2s}
+.pills label:hover span{border-color:var(--teal)}
+.pills input:checked+span{background:var(--teal);border-color:var(--teal);color:#fff}
+.pills input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}
+.ff{display:grid;gap:10px;margin-top:6px}@media(min-width:560px){.ff{grid-template-columns:1fr 1fr}.ff .full{grid-column:1/-1}}
+.ff label{display:grid;gap:4px;font-size:.85rem;font-weight:700;color:var(--soft)}
+.ff input,.ff textarea{font:400 1rem var(--fb);padding:11px 13px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);width:100%}
+.ff input:focus,.ff textarea:focus{outline:0;border-color:var(--teal)}
+.ferr{color:#B3261E!important;font-weight:700;min-height:1.2em;margin:0}
+.slot .thanks{display:grid;gap:10px}.slot .thanks h3{font:400 1.6rem var(--fd);margin:0}
+.slot .thanks iframe{width:100%;height:620px;border:0;border-radius:12px;background:#fff}
+.slot .alt a{color:var(--teal);font-weight:700}
+
 footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
 
 
@@ -514,7 +531,25 @@ footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
   <section class="contact" id="contact">
     <div class="wrap contact-grid">
       <div><div class="sh"><span class="num"><i>8</i>Next step</span><h2>Let's plan this for your team</h2></div><p class="lead">Tell us about your team, then pick a time for a short call.</p></div>
-      <div class="slot"><b>Lead form + Calendly go here</b><p>Same setup as the Retreat page: team size, goals, timeline and your role, then the booking calendar.</p><a class="btn" href="#contact">Book a call →</a></div>
+      <div class="slot" id="lead">
+        <form id="leadform" novalidate>
+          <p class="fq">Which program are you looking at?</p>
+          <div class="pills"><label><input type="radio" name="program" value="Reinvent Yourself (2 days)"><span>Reinvent Yourself · 2 days</span></label><label><input type="radio" name="program" value="Gear Up for Excellence (1 day)"><span>Gear Up · 1 day</span></label><label><input type="radio" name="program" value="Not sure yet"><span>Not sure yet</span></label></div>
+          <p class="fq">How many people?</p>
+          <div class="pills"><label><input type="radio" name="team_size" value="Up to 25"><span>Up to 25</span></label><label><input type="radio" name="team_size" value="25-50"><span>25–50</span></label><label><input type="radio" name="team_size" value="50+ / several batches"><span>50+ / several batches</span></label></div>
+          <div class="ff">
+            <label>Full name<input name="name" autocomplete="name"></label>
+            <label>Designation<input name="designation" autocomplete="organization-title" placeholder="e.g. HR Manager"></label>
+            <label>Organization<input name="company" autocomplete="organization"></label>
+            <label>Work email<input name="email" type="email" autocomplete="email"></label>
+            <label class="full">Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" placeholder="+92 3XX XXXXXXX"></label>
+            <label class="full">Anything we should know? <small>(optional)</small><textarea name="message" rows="2" placeholder="e.g. team challenges, preferred month"></textarea></label>
+          </div>
+          <p class="ferr" role="alert"></p>
+          <button type="submit" class="btn">Send →</button>
+        </form>
+        <div class="thanks" hidden></div>
+      </div>
     </div>
   </section>
 </main>
@@ -552,6 +587,36 @@ footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
         function f(ts){if(!st)st=ts;var p=Math.min((ts-st)/1200,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3))).toLocaleString('en-US')+sf;if(p<1)requestAnimationFrame(f)}
         requestAnimationFrame(f)})},{threshold:.4});
     var nb=document.querySelector('.numbers'); if(nb) io2.observe(nb);
+  }
+})();
+
+/* Lead form: details are emailed to TMP, then the booking calendar is shown */
+(function(){
+  var BOOKING="";   /* paste the Google Calendar booking-page link here */
+  var INBOX="themissingp.support@gmail.com", WA="923350560516";
+  var f=document.getElementById('leadform'); if(!f) return;
+  var err=f.querySelector('.ferr'), box=document.querySelector('#lead .thanks');
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var d={}; new FormData(f).forEach(function(v,k){d[k]=String(v).trim()});
+    if(!d.program) return err.textContent='Please choose a program.';
+    if(!d.team_size) return err.textContent='Please choose how many people.';
+    var need=[['name','your name'],['designation','your designation'],['company','your organization'],['email','your work email'],['phone','a phone number']];
+    for(var i=0;i<need.length;i++) if(!d[need[i][0]]){f.elements[need[i][0]].focus();return err.textContent='Please add '+need[i][1]+'.';}
+    if(!/^\S+@\S+\.\S+$/.test(d.email)) return err.textContent='Please check your email. It should look like name@company.com.';
+    var b=f.querySelector('button'); b.disabled=true; b.textContent='Sending…';
+    d._subject='New enquiry: '+d.program+' · '+d.company; d._template='table'; d.page=location.href;
+    fetch('https://formsubmit.co/ajax/'+INBOX,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)}).catch(function(){}).then(function(){done(d)});
+  });
+  function done(d){
+    f.hidden=true; box.hidden=false;
+    var first=esc(d.name.split(' ')[0]);
+    var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi, I just sent an enquiry for '+d.program+' ('+d.company+').');
+    box.innerHTML=BOOKING
+      ? '<h3>Thank you, '+first+'.</h3><p>We have your details. Now pick a time for a 30-minute call:</p><iframe src="'+esc(BOOKING)+(BOOKING.indexOf('?')<0?'?gv=true':'&gv=true')+'" title="Book a call"></iframe><p class="alt">Calendar not showing? <a href="'+esc(BOOKING)+'" target="_blank" rel="noopener">Open it in a new tab →</a></p>'
+      : '<h3>Thank you, '+first+'.</h3><p>We have your details and will call you within one working day to fix a time.</p><p class="alt">Prefer to talk now? <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp us →</a></p>';
+    document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'center'});
   }
 })();
 </script>
