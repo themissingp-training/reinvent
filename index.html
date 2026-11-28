@@ -592,7 +592,7 @@ footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
 
 /* Lead form: details are emailed to TMP, then the booking calendar is shown */
 (function(){
-  var BOOKING="";   /* paste the Google Calendar booking-page link here */
+  var BOOKING="https://calendar.app.google/1cPLaPYCPXwQADqJ7";   /* paste the Google Calendar booking-page link here */
   var INBOX="themissingp.support@gmail.com", WA="923350560516";
   var f=document.getElementById('leadform'); if(!f) return;
   var err=f.querySelector('.ferr'), box=document.querySelector('#lead .thanks');
@@ -614,7 +614,7 @@ footer{padding-block:24px;background:#1E1916;color:#A89C92;font-size:.9rem}
     var first=esc(d.name.split(' ')[0]);
     var wa='https://wa.me/'+WA+'?text='+encodeURIComponent('Hi, I just sent an enquiry for '+d.program+' ('+d.company+').');
     box.innerHTML=BOOKING
-      ? '<h3>Thank you, '+first+'.</h3><p>We have your details. Now pick a time for a 30-minute call:</p><iframe src="'+esc(BOOKING)+(BOOKING.indexOf('?')<0?'?gv=true':'&gv=true')+'" title="Book a call"></iframe><p class="alt">Calendar not showing? <a href="'+esc(BOOKING)+'" target="_blank" rel="noopener">Open it in a new tab →</a></p>'
+      ? '<h3>Thank you, '+first+'.</h3><p>We have your details. Last step: pick a time for a 30-minute call.</p><a class="btn" href="'+esc(BOOKING)+'" target="_blank" rel="noopener">Pick a time on our calendar →</a><p class="alt">Prefer WhatsApp? <a href="'+wa+'" target="_blank" rel="noopener">Message us →</a></p>'
       : '<h3>Thank you, '+first+'.</h3><p>We have your details and will call you within one working day to fix a time.</p><p class="alt">Prefer to talk now? <a href="'+wa+'" target="_blank" rel="noopener">WhatsApp us →</a></p>';
     document.getElementById('lead').scrollIntoView({behavior:'smooth',block:'center'});
   }
